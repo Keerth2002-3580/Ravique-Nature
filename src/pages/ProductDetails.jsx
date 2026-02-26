@@ -403,7 +403,7 @@ const ProductDetails = () => {
                 <div>
                   <p className="text-sm text-text-muted dark:text-text-dark-muted mb-1">Sold by</p>
                   <h3 className="font-bold text-lg text-forest dark:text-text-dark-primary">
-                    {product.seller?.name || 'Natural Plantation'}
+                    {product.seller?.name || 'Ravique Nature'}
                   </h3>
                 </div>
                 <div className="flex items-center gap-2 px-4 py-2 bg-background-card dark:bg-background-dark-card rounded-full">

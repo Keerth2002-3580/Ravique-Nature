@@ -20,24 +20,26 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError('');
     setIsLoading(true);
     
-    // Simulate async login
-    setTimeout(() => {
-      login({
-        id: 1,
-        name: formData.email.split('@')[0],
-        email: formData.email
-      });
+    try {
+      // Call login from UserContext
+      login(formData.email, formData.password);
+      
       setIsLoading(false);
       
       // Redirect to return path or home
       const from = location.state?.from || '/';
       navigate(from, { replace: true });
-    }, 1000);
+    } catch (err) {
+      setIsLoading(false);
+      setError(err.message);
+    }
   };
 
   const handleChange = (e) => {
@@ -45,6 +47,8 @@ const Login = () => {
       ...formData,
       [e.target.name]: e.target.value
     });
+    // Clear error when user types
+    if (error) setError('');
   };
 
   // Animation variants
@@ -96,7 +100,9 @@ const Login = () => {
                 <Leaf className="w-7 h-7 text-white" strokeWidth={2.5} />
               </div>
               <div>
-                <h1 className="text-2xl font-bold">Natural Plantation</h1>
+                <h1 className="text-2xl font-bold">
+                  <span className="font-extrabold">Ravique</span> <span className="font-normal">Nature</span>
+                </h1>
                 <p className="text-sm text-white/80">Nature-first. Premium everyday.</p>
               </div>
             </div>
@@ -157,7 +163,9 @@ const Login = () => {
               <div className="w-10 h-10 bg-gradient-to-br from-forest to-emerald rounded-2xl flex items-center justify-center">
                 <Leaf className="w-6 h-6 text-white" strokeWidth={2.5} />
               </div>
-              <h1 className="text-2xl font-bold text-forest dark:text-text-dark-primary">Natural Plantation</h1>
+              <h1 className="text-2xl font-bold text-forest dark:text-text-dark-primary">
+                <span className="font-extrabold">Ravique</span> <span className="font-normal">Nature</span>
+              </h1>
             </div>
             <p className="text-sm text-text-muted dark:text-text-dark-muted">Nature-first. Premium everyday.</p>
           </motion.div>
@@ -185,6 +193,19 @@ const Login = () => {
                 >
                   <p className="text-sm text-emerald-dark dark:text-emerald-light text-center">
                     {location.state.message}
+                  </p>
+                </motion.div>
+              )}
+
+              {/* Error Message */}
+              {error && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-4 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 rounded-2xl"
+                >
+                  <p className="text-sm text-red-600 dark:text-red-400 text-center">
+                    {error}
                   </p>
                 </motion.div>
               )}

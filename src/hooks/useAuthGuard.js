@@ -10,7 +10,8 @@ export const useAuthGuard = () => {
   const location = useLocation();
   const { user } = useUser();
 
-  const isAuthenticated = Boolean(user);
+  // Check both user object and auth_token
+  const isAuthenticated = Boolean(user && localStorage.getItem('auth_token'));
 
   /**
    * Wraps an action function with authentication check

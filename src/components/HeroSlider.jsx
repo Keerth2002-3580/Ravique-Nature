@@ -153,18 +153,6 @@ const HeroSlider = () => {
                     animate="visible"
                     className="space-y-6 md:space-y-8 text-center md:text-left"
                   >
-                    {/* Badge */}
-                    <motion.div
-                      variants={badgeVariants}
-                      animate={['visible', 'pulse']}
-                      className="inline-flex items-center gap-2 px-4 py-2 bg-sage/20 dark:bg-sage/10 backdrop-blur-sm rounded-full border border-sage/30 dark:border-sage/20"
-                    >
-                      <span className="w-2 h-2 bg-emerald rounded-full" />
-                      <span className="text-sm font-semibold text-forest dark:text-emerald-light">
-                        {slide.badge}
-                      </span>
-                    </motion.div>
-
                     {/* Headline with stagger */}
                     <motion.div variants={itemVariants} className="space-y-2">
                       <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-forest dark:text-text-dark-primary">

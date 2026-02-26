@@ -7,7 +7,7 @@ import { useUser } from '../context/UserContext';
 const Register = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { login } = useUser();
+  const { register } = useUser();
   const prefersReducedMotion = useReducedMotion();
   
   const { pathname } = location;
@@ -52,28 +52,33 @@ const Register = () => {
   const validateForm = () => {
     const newErrors = {};
 
+    // Full name validation
     if (!formData.name.trim()) {
-      newErrors.name = 'Name is required';
+      newErrors.name = 'Full name is required';
     }
 
+    // Email validation
     if (!formData.email.trim()) {
       newErrors.email = 'Email is required';
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'Email is invalid';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = 'Please enter a valid email';
     }
 
+    // Password validation
     if (!formData.password) {
       newErrors.password = 'Password is required';
     } else if (formData.password.length < 8) {
       newErrors.password = 'Password must be at least 8 characters';
-    } else if (!/\d/.test(formData.password)) {
-      newErrors.password = 'Password must contain at least 1 number';
     }
 
-    if (formData.password !== formData.confirmPassword) {
+    // Confirm password validation
+    if (!formData.confirmPassword) {
+      newErrors.confirmPassword = 'Please confirm your password';
+    } else if (formData.password !== formData.confirmPassword) {
       newErrors.confirmPassword = 'Passwords do not match';
     }
 
+    // Terms validation
     if (!agreeToTerms) {
       newErrors.terms = 'You must agree to the terms and conditions';
     }
@@ -91,19 +96,19 @@ const Register = () => {
 
     setIsLoading(true);
 
-    // Simulate async registration
-    setTimeout(() => {
-      login({
-        id: Date.now(),
-        name: formData.name,
-        email: formData.email
-      });
+    try {
+      // Call register from UserContext
+      register(formData.name, formData.email, formData.password);
+      
       setIsLoading(false);
       
-      // Redirect to return path or home
+      // Redirect to return path or home after successful registration
       const from = location.state?.from || '/';
       navigate(from, { replace: true });
-    }, 1000);
+    } catch (err) {
+      setIsLoading(false);
+      setErrors({ submit: err.message });
+    }
   };
 
   const handleChange = (e) => {
@@ -167,7 +172,9 @@ const Register = () => {
                 <Leaf className="w-7 h-7 text-white" strokeWidth={2.5} />
               </div>
               <div>
-                <h1 className="text-2xl font-bold">Natural Plantation</h1>
+                <h1 className="text-2xl font-bold">
+                  <span className="font-extrabold">Ravique</span> <span className="font-normal">Nature</span>
+                </h1>
                 <p className="text-sm text-white/80">Nature-first. Premium everyday.</p>
               </div>
             </div>
@@ -239,7 +246,9 @@ const Register = () => {
               <div className="w-10 h-10 bg-gradient-to-br from-forest to-emerald rounded-2xl flex items-center justify-center">
                 <Leaf className="w-6 h-6 text-white" strokeWidth={2.5} />
               </div>
-              <h1 className="text-2xl font-bold text-forest dark:text-text-dark-primary">Natural Plantation</h1>
+              <h1 className="text-2xl font-bold text-forest dark:text-text-dark-primary">
+                <span className="font-extrabold">Ravique</span> <span className="font-normal">Nature</span>
+              </h1>
             </div>
             <p className="text-sm text-text-muted dark:text-text-dark-muted">Join our premium nature community</p>
           </motion.div>
@@ -304,6 +313,19 @@ const Register = () => {
                 >
                   <p className="text-sm text-emerald-dark dark:text-emerald-light text-center">
                     {location.state.message}
+                  </p>
+                </motion.div>
+              )}
+
+              {/* Submit Error Message */}
+              {errors.submit && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-4 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 rounded-2xl"
+                >
+                  <p className="text-sm text-red-600 dark:text-red-400 text-center">
+                    {errors.submit}
                   </p>
                 </motion.div>
               )}

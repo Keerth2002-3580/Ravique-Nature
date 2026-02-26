@@ -133,9 +133,9 @@ const Shop = () => {
     <div className="min-h-screen bg-background dark:bg-background-dark">
       {/* Premium Hero Strip */}
       <div className="relative bg-gradient-to-br from-background via-sage/5 to-emerald/5 dark:from-background-dark dark:via-sage/10 dark:to-emerald/10 border-b border-sage/20 dark:border-sage/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-sm text-text-muted dark:text-text-dark-muted mb-4">
+          <div className="flex items-center gap-2 text-sm text-text-muted dark:text-text-dark-muted mb-3">
             <Link to="/" className="hover:text-emerald transition-colors">
               <Home className="w-4 h-4" />
             </Link>

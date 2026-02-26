@@ -15,6 +15,7 @@ import Wishlist from './pages/Wishlist'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Dashboard from './pages/Dashboard'
+import Profile from './pages/Profile'
 import OrderTracking from './pages/OrderTracking'
 import FlashSale from './pages/FlashSale'
 import NotFound from './pages/NotFound'
@@ -40,6 +41,7 @@ function App() {
                     <Route path="/login" element={<Login />} />
                     <Route path="/register" element={<Register />} />
                     <Route path="/dashboard" element={<Dashboard />} />
+                    <Route path="/profile" element={<Profile />} />
                     <Route path="/orders" element={<OrderTracking />} />
                     <Route path="/flash-sale" element={<FlashSale />} />
                     <Route path="*" element={<NotFound />} />

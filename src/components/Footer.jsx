@@ -11,7 +11,9 @@ const Footer = () => {
               <div className="w-10 h-10 bg-gradient-to-br from-emerald to-emerald-light rounded-2xl flex items-center justify-center">
                 <Leaf className="w-6 h-6 text-white" strokeWidth={2.5} />
               </div>
-              <span className="text-xl font-bold text-white">Natural Plantation</span>
+              <span className="text-xl font-bold text-white">
+                <span className="font-extrabold">Ravique</span> <span className="font-normal">Nature</span>
+              </span>
             </div>
             <p className="text-sm leading-relaxed">
               Your trusted source for premium natural, organic, and eco-friendly products in Sri Lanka.
@@ -77,7 +79,7 @@ const Footer = () => {
           </div>
           
           <p className="text-center text-sm">
-            &copy; 2026 Natural Plantation. All rights reserved.
+            &copy; 2026 Ravique Nature. All rights reserved.
           </p>
         </div>
       </div>

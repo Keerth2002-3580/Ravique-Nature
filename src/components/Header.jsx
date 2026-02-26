@@ -1,6 +1,6 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useState } from 'react';
-import { Heart, ShoppingCart, Search, ChevronDown, Sun, Moon, Leaf } from 'lucide-react';
+import { Heart, ShoppingCart, Search, ChevronDown, Sun, Moon, Leaf, LogOut, User as UserIcon } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useUser } from '../context/UserContext';
@@ -11,14 +11,21 @@ const Header = () => {
   const location = useLocation();
   const { cart } = useCart();
   const { wishlist } = useWishlist();
-  const { user } = useUser();
+  const { user, logout } = useUser();
   const { isDark, toggleTheme } = useTheme();
   const [showCategories, setShowCategories] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [showUserMenu, setShowUserMenu] = useState(false);
 
   const { pathname } = location;
   const isLoginPage = pathname === '/login';
   const isRegisterPage = pathname === '/register';
+
+  const handleLogout = () => {
+    logout();
+    setShowUserMenu(false);
+    navigate('/');
+  };
 
   const categories = [
     'Indoor Plants',
@@ -48,7 +55,7 @@ const Header = () => {
             </div>
             <div className="flex flex-col">
               <span className="text-lg font-bold text-forest dark:text-text-dark-primary tracking-tight leading-none">
-                Natural Plantation
+                <span className="font-extrabold">Ravique</span> <span className="font-normal">Nature</span>
               </span>
               <span className="text-[9px] text-text-muted dark:text-text-dark-muted font-medium tracking-widest uppercase mt-1">
                 Premium Quality
@@ -157,18 +164,62 @@ const Header = () => {
 
             {/* Auth Button - Dynamic Login/Register Toggle */}
             {user ? (
-              <Link
-                to="/dashboard"
-                className="btn-primary text-sm py-2"
-              >
-                Dashboard
-              </Link>
+              <div className="relative">
+                <button
+                  onClick={() => setShowUserMenu(!showUserMenu)}
+                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-sage/20 dark:bg-sage/10 hover:bg-sage/30 dark:hover:bg-sage/20 transition-colors relative z-10"
+                >
+                  <UserIcon className="w-4 h-4 text-forest dark:text-text-dark-primary" />
+                  <span className="text-sm font-semibold text-forest dark:text-text-dark-primary">
+                    {user.fullName || user.name}
+                  </span>
+                  <ChevronDown className={`w-4 h-4 text-forest dark:text-text-dark-primary transition-transform ${showUserMenu ? 'rotate-180' : ''}`} />
+                </button>
+                
+                {showUserMenu && (
+                  <>
+                    {/* Backdrop */}
+                    <div 
+                      className="fixed inset-0 z-40 pointer-events-auto"
+                      onClick={() => setShowUserMenu(false)}
+                    />
+                    
+                    {/* Dropdown Menu */}
+                    <div className="absolute right-0 top-full mt-2 w-48 bg-background-card dark:bg-background-dark-card rounded-2xl shadow-soft-lg border border-sage/20 dark:border-sage/10 py-2 z-50 pointer-events-auto">
+                      <Link
+                        to="/dashboard"
+                        onClick={() => setShowUserMenu(false)}
+                        className="flex items-center gap-2 px-4 py-2 hover:bg-sage/10 dark:hover:bg-sage/5 transition-colors text-forest dark:text-text-dark-primary"
+                      >
+                        <UserIcon className="w-4 h-4" />
+                        <span className="text-sm">Dashboard</span>
+                      </Link>
+                      <Link
+                        to="/orders"
+                        onClick={() => setShowUserMenu(false)}
+                        className="flex items-center gap-2 px-4 py-2 hover:bg-sage/10 dark:hover:bg-sage/5 transition-colors text-forest dark:text-text-dark-primary"
+                      >
+                        <ShoppingCart className="w-4 h-4" />
+                        <span className="text-sm">My Orders</span>
+                      </Link>
+                      <div className="h-px bg-sage/20 dark:bg-sage/10 my-2" />
+                      <button
+                        onClick={handleLogout}
+                        className="w-full flex items-center gap-2 px-4 py-2 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors text-red-500"
+                      >
+                        <LogOut className="w-4 h-4" />
+                        <span className="text-sm">Logout</span>
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
             ) : (
               <button
-                onClick={() => navigate(isLoginPage ? '/register' : '/login')}
+                onClick={() => navigate(isLoginPage ? '/register' : (isRegisterPage ? '/login' : '/login'))}
                 className="btn-primary text-sm py-2"
               >
-                {isLoginPage ? 'Register' : 'Login'}
+                {isLoginPage ? 'Register' : (isRegisterPage ? 'Login' : 'Login')}
               </button>
             )}
           </div>
