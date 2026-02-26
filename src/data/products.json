@@ -1,0 +1,402 @@
+[
+  {
+    "id": 1,
+    "title": "Monstera Deliciosa - Swiss Cheese Plant",
+    "price": 3500,
+    "discount": 15,
+    "rating": 4.8,
+    "reviews": 342,
+    "image": "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=500",
+    "category": "Indoor Plants",
+    "shippingFee": 200,
+    "stock": 12,
+    "badge": "LOW_STOCK",
+    "description": "Beautiful tropical plant with iconic split leaves. Perfect for bright, indirect light. Comes in a premium ceramic pot.",
+    "sizes": ["Small", "Medium", "Large"],
+    "colors": [],
+    "seller": {
+      "name": "Green Haven",
+      "rating": 4.9
+    }
+  },
+  {
+    "id": 2,
+    "title": "Snake Plant - Sansevieria Trifasciata",
+    "price": 2200,
+    "discount": 0,
+    "rating": 4.9,
+    "reviews": 567,
+    "image": "https://images.unsplash.com/photo-1593482892290-f54927ae1bb6?w=500",
+    "category": "Indoor Plants",
+    "shippingFee": 150,
+    "stock": 28,
+    "badge": "",
+    "description": "Low-maintenance air-purifying plant. Thrives in low light and requires minimal watering. Perfect for beginners.",
+    "sizes": ["Small", "Medium"],
+    "colors": [],
+    "seller": {
+      "name": "Green Haven",
+      "rating": 4.9
+    }
+  },
+  {
+    "id": 3,
+    "title": "Fiddle Leaf Fig - Ficus Lyrata",
+    "price": 4800,
+    "discount": 20,
+    "rating": 4.7,
+    "reviews": 289,
+    "image": "https://images.unsplash.com/photo-1592150621744-aca64f48394a?w=500",
+    "category": "Indoor Plants",
+    "shippingFee": 250,
+    "stock": 8,
+    "badge": "LOW_STOCK",
+    "description": "Stunning statement plant with large, violin-shaped leaves. Ideal for bright spaces. Includes care guide.",
+    "sizes": ["Medium", "Large"],
+    "colors": [],
+    "seller": {
+      "name": "Urban Jungle",
+      "rating": 4.8
+    }
+  },
+  {
+    "id": 4,
+    "title": "Premium Gardening Tool Set - 10 Pieces",
+    "price": 5500,
+    "discount": 25,
+    "rating": 4.6,
+    "reviews": 423,
+    "image": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=500",
+    "category": "Gardening Tools",
+    "shippingFee": 300,
+    "stock": 35,
+    "badge": "BESTSELLER",
+    "description": "Professional-grade stainless steel tools with ergonomic wooden handles. Includes trowel, pruner, rake, and more.",
+    "sizes": [],
+    "colors": [],
+    "seller": {
+      "name": "Garden Pro",
+      "rating": 4.7
+    }
+  },
+  {
+    "id": 5,
+    "title": "Organic Compost - 5kg Bag",
+    "price": 850,
+    "discount": 0,
+    "rating": 4.8,
+    "reviews": 678,
+    "image": "https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=500",
+    "category": "Gardening Tools",
+    "shippingFee": 150,
+    "stock": 120,
+    "badge": "",
+    "description": "100% organic compost made from natural ingredients. Rich in nutrients for healthy plant growth.",
+    "sizes": ["5kg", "10kg", "20kg"],
+    "colors": [],
+    "seller": {
+      "name": "Eco Grow",
+      "rating": 4.9
+    }
+  },
+  {
+    "id": 6,
+    "title": "Heirloom Tomato Seeds - Organic",
+    "price": 450,
+    "discount": 10,
+    "rating": 4.7,
+    "reviews": 234,
+    "image": "https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=500",
+    "category": "Organic Seeds",
+    "shippingFee": 50,
+    "stock": 85,
+    "badge": "",
+    "description": "Non-GMO heirloom tomato seeds. High germination rate. Produces delicious, juicy tomatoes. Pack of 50 seeds.",
+    "sizes": [],
+    "colors": [],
+    "seller": {
+      "name": "Seed Bank LK",
+      "rating": 4.8
+    }
+  },
+  {
+    "id": 7,
+    "title": "Herb Garden Starter Kit",
+    "price": 1800,
+    "discount": 15,
+    "rating": 4.9,
+    "reviews": 456,
+    "image": "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=500",
+    "category": "Organic Seeds",
+    "shippingFee": 100,
+    "stock": 42,
+    "badge": "BESTSELLER",
+    "description": "Complete kit with basil, mint, cilantro, and parsley seeds. Includes pots, soil, and instructions.",
+    "sizes": [],
+    "colors": [],
+    "seller": {
+      "name": "Seed Bank LK",
+      "rating": 4.8
+    }
+  },
+  {
+    "id": 8,
+    "title": "Bamboo Fiber Dinnerware Set",
+    "price": 3200,
+    "discount": 20,
+    "rating": 4.6,
+    "reviews": 312,
+    "image": "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=500",
+    "category": "Eco Home & Living",
+    "shippingFee": 200,
+    "stock": 25,
+    "badge": "",
+    "description": "Sustainable bamboo fiber plates and bowls. Biodegradable, dishwasher safe. Set of 16 pieces.",
+    "sizes": [],
+    "colors": ["Natural", "White", "Grey"],
+    "seller": {
+      "name": "Eco Living",
+      "rating": 4.7
+    }
+  },
+  {
+    "id": 9,
+    "title": "Organic Cotton Bed Sheet Set",
+    "price": 6500,
+    "discount": 30,
+    "rating": 4.8,
+    "reviews": 189,
+    "image": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500",
+    "category": "Eco Home & Living",
+    "shippingFee": 250,
+    "stock": 18,
+    "badge": "",
+    "description": "100% GOTS certified organic cotton. Soft, breathable, and hypoallergenic. Queen size set.",
+    "sizes": ["Single", "Queen", "King"],
+    "colors": ["White", "Beige", "Sage Green"],
+    "seller": {
+      "name": "Pure Living",
+      "rating": 4.9
+    }
+  },
+  {
+    "id": 10,
+    "title": "Beeswax Food Wraps - Set of 5",
+    "price": 1200,
+    "discount": 0,
+    "rating": 4.7,
+    "reviews": 523,
+    "image": "https://images.unsplash.com/photo-1609501676725-7186f017a4b7?w=500",
+    "category": "Eco Home & Living",
+    "shippingFee": 100,
+    "stock": 67,
+    "badge": "",
+    "description": "Reusable, eco-friendly alternative to plastic wrap. Made with organic cotton and natural beeswax.",
+    "sizes": ["Small", "Medium", "Large"],
+    "colors": [],
+    "seller": {
+      "name": "Zero Waste LK",
+      "rating": 4.8
+    }
+  },
+  {
+    "id": 11,
+    "title": "Neem Face Wash - Organic",
+    "price": 950,
+    "discount": 15,
+    "rating": 4.8,
+    "reviews": 789,
+    "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500",
+    "category": "Natural Skincare",
+    "shippingFee": 100,
+    "stock": 95,
+    "badge": "BESTSELLER",
+    "description": "Gentle cleansing face wash with pure neem extract. Suitable for all skin types. 150ml bottle.",
+    "sizes": ["150ml", "300ml"],
+    "colors": [],
+    "seller": {
+      "name": "Ayur Naturals",
+      "rating": 4.9
+    }
+  },
+  {
+    "id": 12,
+    "title": "Coconut Oil - Cold Pressed Virgin",
+    "price": 1400,
+    "discount": 10,
+    "rating": 4.9,
+    "reviews": 1234,
+    "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500",
+    "category": "Natural Skincare",
+    "shippingFee": 150,
+    "stock": 156,
+    "badge": "",
+    "description": "100% pure virgin coconut oil. Multi-purpose for skin, hair, and cooking. 500ml glass jar.",
+    "sizes": ["250ml", "500ml", "1L"],
+    "colors": [],
+    "seller": {
+      "name": "Ceylon Naturals",
+      "rating": 4.9
+    }
+  },
+  {
+    "id": 13,
+    "title": "Turmeric Face Mask - Handmade",
+    "price": 850,
+    "discount": 0,
+    "rating": 4.7,
+    "reviews": 445,
+    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500",
+    "category": "Natural Skincare",
+    "shippingFee": 100,
+    "stock": 73,
+    "badge": "",
+    "description": "Natural face mask with organic turmeric and sandalwood. Brightens and evens skin tone. 100g jar.",
+    "sizes": [],
+    "colors": [],
+    "seller": {
+      "name": "Ayur Naturals",
+      "rating": 4.9
+    }
+  },
+  {
+    "id": 14,
+    "title": "Moringa Powder - Organic",
+    "price": 1650,
+    "discount": 20,
+    "rating": 4.8,
+    "reviews": 567,
+    "image": "https://images.unsplash.com/photo-1505253758473-96b7015fcd40?w=500",
+    "category": "Herbal & Wellness",
+    "shippingFee": 100,
+    "stock": 88,
+    "badge": "",
+    "description": "Pure organic moringa leaf powder. Rich in vitamins and antioxidants. 200g resealable pouch.",
+    "sizes": ["100g", "200g", "500g"],
+    "colors": [],
+    "seller": {
+      "name": "Wellness Lanka",
+      "rating": 4.8
+    }
+  },
+  {
+    "id": 15,
+    "title": "Ceylon Cinnamon Sticks - Premium",
+    "price": 1200,
+    "discount": 0,
+    "rating": 4.9,
+    "reviews": 892,
+    "image": "https://images.unsplash.com/photo-1599639957043-f3aa5c986398?w=500",
+    "category": "Herbal & Wellness",
+    "shippingFee": 100,
+    "stock": 145,
+    "badge": "BESTSELLER",
+    "description": "Authentic Ceylon cinnamon sticks. Premium quality, aromatic. Perfect for tea and cooking. 100g pack.",
+    "sizes": ["50g", "100g", "250g"],
+    "colors": [],
+    "seller": {
+      "name": "Spice Garden",
+      "rating": 4.9
+    }
+  },
+  {
+    "id": 16,
+    "title": "Herbal Tea Collection - 6 Varieties",
+    "price": 2400,
+    "discount": 15,
+    "rating": 4.7,
+    "reviews": 678,
+    "image": "https://images.unsplash.com/photo-1597318130878-aa1caa49b8e6?w=500",
+    "category": "Herbal & Wellness",
+    "shippingFee": 150,
+    "stock": 54,
+    "badge": "",
+    "description": "Curated collection of 6 herbal teas: chamomile, peppermint, ginger, lemongrass, hibiscus, and green tea.",
+    "sizes": [],
+    "colors": [],
+    "seller": {
+      "name": "Tea Heritage",
+      "rating": 4.8
+    }
+  },
+  {
+    "id": 17,
+    "title": "Pothos - Devil's Ivy",
+    "price": 1500,
+    "discount": 0,
+    "rating": 4.8,
+    "reviews": 423,
+    "image": "https://images.unsplash.com/photo-1614594895304-fe7116ac3b58?w=500",
+    "category": "Indoor Plants",
+    "shippingFee": 150,
+    "stock": 45,
+    "badge": "",
+    "description": "Easy-care trailing plant. Excellent air purifier. Thrives in various light conditions. Includes hanging pot.",
+    "sizes": ["Small", "Medium"],
+    "colors": [],
+    "seller": {
+      "name": "Green Haven",
+      "rating": 4.9
+    }
+  },
+  {
+    "id": 18,
+    "title": "Aloe Vera Plant - Medicinal",
+    "price": 800,
+    "discount": 0,
+    "rating": 4.9,
+    "reviews": 756,
+    "image": "https://images.unsplash.com/photo-1509587584298-0f3b3a3a1797?w=500",
+    "category": "Indoor Plants",
+    "shippingFee": 100,
+    "stock": 92,
+    "badge": "",
+    "description": "Medicinal aloe vera plant. Easy to grow, drought-tolerant. Perfect for skin care and healing.",
+    "sizes": ["Small", "Medium"],
+    "colors": [],
+    "seller": {
+      "name": "Herbal Garden",
+      "rating": 4.8
+    }
+  },
+  {
+    "id": 19,
+    "title": "Pruning Shears - Professional Grade",
+    "price": 2800,
+    "discount": 20,
+    "rating": 4.7,
+    "reviews": 234,
+    "image": "https://images.unsplash.com/photo-1617576683096-00fc8eecb3af?w=500",
+    "category": "Gardening Tools",
+    "shippingFee": 150,
+    "stock": 38,
+    "badge": "",
+    "description": "Sharp, durable pruning shears with titanium-coated blades. Ergonomic grip for comfortable use.",
+    "sizes": [],
+    "colors": [],
+    "seller": {
+      "name": "Garden Pro",
+      "rating": 4.7
+    }
+  },
+  {
+    "id": 20,
+    "title": "Vegetable Seeds Variety Pack",
+    "price": 1200,
+    "discount": 10,
+    "rating": 4.8,
+    "reviews": 567,
+    "image": "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=500",
+    "category": "Organic Seeds",
+    "shippingFee": 100,
+    "stock": 78,
+    "badge": "",
+    "description": "10 varieties of organic vegetable seeds: tomato, cucumber, carrot, lettuce, beans, and more.",
+    "sizes": [],
+    "colors": [],
+    "seller": {
+      "name": "Seed Bank LK",
+      "rating": 4.8
+    }
+  }
+]

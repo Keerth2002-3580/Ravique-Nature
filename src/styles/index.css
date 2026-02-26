@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-background dark:bg-background-dark text-text-primary dark:text-text-dark-primary;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer components {
+  /* Premium Button Styles */
+  .btn-primary {
+    @apply px-6 py-3 rounded-2xl font-semibold text-white bg-gradient-to-r from-forest to-emerald hover:from-forest-dark hover:to-emerald-dark shadow-soft-md hover:shadow-soft-lg transition-all duration-300 hover:scale-105;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 rounded-2xl font-semibold text-forest dark:text-sage bg-sage/20 dark:bg-sage/10 hover:bg-sage/30 dark:hover:bg-sage/20 border border-sage/30 dark:border-sage/20 transition-all duration-300;
+  }
+  
+  .btn-outline {
+    @apply px-6 py-3 rounded-2xl font-semibold text-forest dark:text-text-dark-primary border-2 border-forest/20 dark:border-sage/30 hover:bg-forest/5 dark:hover:bg-sage/10 transition-all duration-300;
+  }
+  
+  /* Card Styles */
+  .card {
+    @apply bg-background-card dark:bg-background-dark-card rounded-2xl shadow-soft hover:shadow-soft-md border border-sage/10 dark:border-sage/5 transition-all duration-300;
+  }
+  
+  .card-premium {
+    @apply bg-background-card dark:bg-background-dark-card rounded-3xl shadow-soft-lg hover:shadow-soft-xl border border-sage/20 dark:border-sage/10 transition-all duration-300;
+  }
+  
+  /* Input Styles */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-2xl border border-sage/30 dark:border-sage/20 bg-background-card dark:bg-background-dark-card text-text-primary dark:text-text-dark-primary placeholder:text-text-muted dark:placeholder:text-text-dark-muted focus:outline-none focus:ring-2 focus:ring-emerald/50 focus:border-emerald transition-all duration-300;
+  }
+  
+  .input-field:focus {
+    @apply shadow-soft-md;
+  }
+  
+  /* Badge Styles */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald/10 text-emerald dark:bg-emerald/20 dark:text-emerald-light;
+  }
+  
+  .badge-gold {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-gold/10 text-gold-dark dark:bg-gold/20 dark:text-gold;
+  }
+  
+  .badge-sage {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-sage/20 text-forest dark:bg-sage/10 dark:text-sage;
+  }
+  
+  /* Section Title */
+  .section-title {
+    @apply text-4xl md:text-5xl font-bold text-forest dark:text-text-dark-primary mb-4;
+  }
+  
+  .section-subtitle {
+    @apply text-lg text-text-muted dark:text-text-dark-muted;
+  }
+  
+  /* Glass Effect */
+  .glass-card {
+    @apply bg-background-card/80 dark:bg-background-dark-card/80 backdrop-blur-xl rounded-3xl border border-sage/20 dark:border-sage/10 shadow-soft-lg;
+  }
+  
+  /* Link Styles */
+  .link-primary {
+    @apply text-emerald hover:text-emerald-dark dark:text-emerald-light dark:hover:text-emerald transition-colors duration-300;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    transform: translateX(-100%);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateX(100%);
+    opacity: 0.5;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-fadeInDown {
+  animation: fadeInDown 0.6s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.5s ease-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background dark:bg-background-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-sage/40 dark:bg-sage/20 rounded-full hover:bg-sage/60 dark:hover:bg-sage/30;
+}
+
+/* Skeleton Loading */
+.skeleton {
+  @apply animate-pulse bg-sage/20 dark:bg-sage/10 rounded-2xl;
+}
+
+/* Toast Notifications */
+.toast {
+  @apply fixed top-20 right-4 z-50 animate-fadeInDown;
+}
