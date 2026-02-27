@@ -30,13 +30,22 @@ function App() {
             <Router>
               <ScrollToTop />
               <Toast />
-              <div className="min-h-screen bg-background text-text-primary dark:text-text-dark-primary transition-colors duration-300" style={{ background: 'var(--app-background)' }}>
+              <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-background text-text-primary dark:text-text-dark-primary transition-colors duration-300" style={{ background: 'var(--app-background)' }}>
                 <style>{`
                   :root {
                     --app-background: #F5F5F0;
                   }
                   .dark {
                     --app-background: linear-gradient(135deg, #0F2F26, #1A3A32);
+                  }
+                  
+                  /* Mobile-first: Ensure full width */
+                  @media (max-width: 767px) {
+                    body, html, #root {
+                      width: 100% !important;
+                      max-width: 100% !important;
+                      overflow-x: hidden !important;
+                    }
                   }
                 `}</style>
                 <Routes>

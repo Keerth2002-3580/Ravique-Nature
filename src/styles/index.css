@@ -9,12 +9,25 @@
   
   html {
     @apply scroll-smooth;
+    width: 100%;
+    overflow-x: hidden;
   }
   
   body {
     @apply bg-background dark:bg-background-dark text-text-primary dark:text-text-dark-primary;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     transition: background-color 0.3s ease, color 0.3s ease;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
   }
 }
 

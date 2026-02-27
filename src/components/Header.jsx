@@ -135,34 +135,34 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 bg-background-card/80 dark:bg-background-dark-card/80 backdrop-blur-xl border-b border-sage/20 dark:border-sage/10 shadow-soft">
-      <div className="max-w-[1920px] mx-auto px-8">
-        <div className="flex items-center justify-between gap-12 h-[72px]">
+      <div className="w-full max-w-[1920px] mx-auto px-4 md:px-8">
+        <div className="flex items-center justify-between gap-2 md:gap-12 h-14 md:h-[72px]">
           
           {/* LEFT: Brand */}
-          <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-11 h-11 bg-gradient-to-br from-forest to-emerald rounded-2xl flex items-center justify-center shadow-soft-md group-hover:shadow-soft-lg transition-all duration-300">
-              <Leaf className="w-6 h-6 text-white" strokeWidth={2.5} />
+          <Link to="/" className="flex items-center gap-2 md:gap-3 group flex-shrink-0">
+            <div className="w-9 h-9 md:w-11 md:h-11 bg-gradient-to-br from-forest to-emerald rounded-xl md:rounded-2xl flex items-center justify-center shadow-soft-md group-hover:shadow-soft-lg transition-all duration-300">
+              <Leaf className="w-5 h-5 md:w-6 md:h-6 text-white" strokeWidth={2.5} />
             </div>
-            <div className="flex flex-col">
-              <span className="text-lg font-bold text-forest dark:text-text-dark-primary tracking-tight leading-none">
+            <div className="hidden sm:flex flex-col">
+              <span className="text-base md:text-lg font-bold text-forest dark:text-text-dark-primary tracking-tight leading-none">
                 <span className="font-extrabold">Ravique</span> <span className="font-normal">Nature</span>
               </span>
-              <span className="text-[9px] text-text-muted dark:text-text-dark-muted font-medium tracking-widest uppercase mt-1">
+              <span className="text-[8px] md:text-[9px] text-text-muted dark:text-text-dark-muted font-medium tracking-widest uppercase mt-1">
                 Premium Quality
               </span>
             </div>
           </Link>
 
-          {/* CENTER: Search */}
-          <form onSubmit={handleSearch} className="flex-1 max-w-2xl">
-            <div className="relative group" ref={searchRef}>
+          {/* CENTER: Search - Desktop Only */}
+          <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-2xl">
+            <div className="relative group w-full" ref={searchRef}>
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Search for plants, seeds, and natural products..."
-                className="input-field h-11"
+                className="input-field h-11 w-full"
               />
               <button
                 type="submit"
@@ -187,14 +187,11 @@ const Header = () => {
                               index === selectedIndex ? 'bg-sage/10 dark:bg-sage/5' : ''
                             }`}
                           >
-                            {/* Product Image */}
                             <img
                               src={product.image}
                               alt={product.title}
                               className="w-10 h-10 rounded-lg object-cover flex-shrink-0"
                             />
-                            
-                            {/* Product Info */}
                             <div className="flex-1 min-w-0">
                               <p className="font-semibold text-sm text-forest dark:text-text-dark-primary truncate">
                                 {product.title}
@@ -203,8 +200,6 @@ const Header = () => {
                                 {product.category}
                               </p>
                             </div>
-                            
-                            {/* Price */}
                             <div className="flex-shrink-0 text-right">
                               <p className="font-bold text-sm text-emerald dark:text-emerald-light">
                                 {formatPrice(product.discount > 0 ? discountedPrice : product.price)}
@@ -232,10 +227,19 @@ const Header = () => {
           </form>
 
           {/* RIGHT: Actions */}
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-3 md:gap-8">
             
-            {/* Categories */}
-            <div className="relative">
+            {/* Search Icon - Mobile Only */}
+            <button
+              onClick={() => navigate('/shop')}
+              className="md:hidden text-forest dark:text-text-dark-primary hover:text-emerald dark:hover:text-emerald-light transition-all duration-300 p-2"
+              aria-label="Search"
+            >
+              <Search className="w-5 h-5" strokeWidth={2} />
+            </button>
+
+            {/* Categories - Desktop Only */}
+            <div className="relative hidden md:block">
               <button
                 onClick={() => setShowCategories(!showCategories)}
                 className="flex items-center gap-1.5 text-sm font-medium text-forest dark:text-text-dark-primary hover:text-emerald dark:hover:text-emerald-light transition-colors duration-300"
@@ -272,7 +276,7 @@ const Header = () => {
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="text-forest dark:text-text-dark-primary hover:text-emerald dark:hover:text-emerald-light transition-all duration-300 hover:scale-110"
+              className="hidden md:block text-forest dark:text-text-dark-primary hover:text-emerald dark:hover:text-emerald-light transition-all duration-300 hover:scale-110"
               aria-label="Toggle theme"
             >
               {isDark ? (
@@ -285,12 +289,12 @@ const Header = () => {
             {/* Wishlist */}
             <Link
               to="/wishlist"
-              className="relative text-forest dark:text-text-dark-primary hover:text-emerald dark:hover:text-emerald-light transition-all duration-300 hover:scale-110"
+              className="relative text-forest dark:text-text-dark-primary hover:text-emerald dark:hover:text-emerald-light transition-all duration-300 hover:scale-110 p-2"
               aria-label="Wishlist"
             >
               <Heart className="w-5 h-5" strokeWidth={2} />
               {wishlist.length > 0 && (
-                <span className="absolute -top-2 -right-2 min-w-[18px] h-[18px] px-1 bg-emerald text-white text-[10px] rounded-full flex items-center justify-center font-semibold shadow-soft">
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-emerald text-white text-[10px] rounded-full flex items-center justify-center font-semibold shadow-soft">
                   {wishlist.length}
                 </span>
               )}
@@ -299,26 +303,26 @@ const Header = () => {
             {/* Cart */}
             <Link
               to="/cart"
-              className="relative text-forest dark:text-text-dark-primary hover:text-emerald dark:hover:text-emerald-light transition-all duration-300 hover:scale-110"
+              className="relative text-forest dark:text-text-dark-primary hover:text-emerald dark:hover:text-emerald-light transition-all duration-300 hover:scale-110 p-2"
               aria-label="Cart"
             >
               <ShoppingCart className="w-5 h-5" strokeWidth={2} />
               {cart.length > 0 && (
-                <span className="absolute -top-2 -right-2 min-w-[18px] h-[18px] px-1 bg-emerald text-white text-[10px] rounded-full flex items-center justify-center font-semibold shadow-soft">
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-emerald text-white text-[10px] rounded-full flex items-center justify-center font-semibold shadow-soft">
                   {cart.length}
                 </span>
               )}
             </Link>
 
-            {/* Auth Button - Dynamic Login/Register Toggle */}
+            {/* Auth Button - Compact on Mobile */}
             {user ? (
               <div className="relative">
                 <button
                   onClick={() => setShowUserMenu(!showUserMenu)}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-sage/20 dark:bg-sage/10 hover:bg-sage/30 dark:hover:bg-sage/20 transition-colors relative z-10"
+                  className="flex items-center gap-1 md:gap-2 px-2 md:px-4 py-2 rounded-full bg-sage/20 dark:bg-sage/10 hover:bg-sage/30 dark:hover:bg-sage/20 transition-colors relative z-10"
                 >
                   <UserIcon className="w-4 h-4 text-forest dark:text-text-dark-primary" />
-                  <span className="text-sm font-semibold text-forest dark:text-text-dark-primary">
+                  <span className="hidden sm:block text-sm font-semibold text-forest dark:text-text-dark-primary max-w-[80px] truncate">
                     {user.fullName || user.name}
                   </span>
                   <ChevronDown className={`w-4 h-4 text-forest dark:text-text-dark-primary transition-transform ${showUserMenu ? 'rotate-180' : ''}`} />
@@ -326,13 +330,10 @@ const Header = () => {
                 
                 {showUserMenu && (
                   <>
-                    {/* Backdrop */}
                     <div 
                       className="fixed inset-0 z-40 pointer-events-auto"
                       onClick={() => setShowUserMenu(false)}
                     />
-                    
-                    {/* Dropdown Menu */}
                     <div className="absolute right-0 top-full mt-2 w-48 bg-background-card dark:bg-background-dark-card rounded-2xl shadow-soft-lg border border-sage/20 dark:border-sage/10 py-2 z-50 pointer-events-auto">
                       <Link
                         to="/dashboard"
@@ -365,7 +366,7 @@ const Header = () => {
             ) : (
               <button
                 onClick={() => navigate(isLoginPage ? '/register' : (isRegisterPage ? '/login' : '/login'))}
-                className="btn-primary text-sm py-2"
+                className="btn-primary text-xs md:text-sm py-2 px-3 md:px-6"
               >
                 {isLoginPage ? 'Register' : (isRegisterPage ? 'Login' : 'Login')}
               </button>
