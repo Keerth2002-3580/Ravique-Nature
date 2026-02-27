@@ -177,21 +177,21 @@ const Home = () => {
 
       {/* Trending Products */}
       <section className="px-4 py-16 bg-gradient-to-b from-[#F4F7F4] to-white dark:from-background-dark dark:to-background-dark">
-        <div className="max-w-[1920px] mx-auto">
+        <div className="w-full max-w-[1920px] mx-auto">
           {/* Header */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6"
+            className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 md:mb-12 gap-4 md:gap-6"
           >
             <div>
               {/* Heading with Leaf Icon */}
-              <div className="flex items-center gap-3 mb-3">
+              <div className="flex items-center gap-2 md:gap-3 mb-2 md:mb-3">
                 {/* Elegant Leaf SVG Icon */}
                 <svg 
-                  className="w-8 h-8 text-emerald-600 dark:text-emerald-500" 
+                  className="w-6 h-6 md:w-8 md:h-8 text-emerald-600 dark:text-emerald-500" 
                   fill="none" 
                   stroke="currentColor" 
                   viewBox="0 0 24 24"
@@ -204,16 +204,16 @@ const Home = () => {
                   />
                 </svg>
                 
-                <h2 className="text-4xl font-bold text-emerald-900 dark:text-text-dark-primary tracking-tight">
+                <h2 className="text-2xl md:text-4xl font-bold text-emerald-900 dark:text-text-dark-primary tracking-tight">
                   Trending Products
                 </h2>
               </div>
               
               {/* Accent Line */}
-              <div className="w-[60px] h-[3px] bg-emerald-600 dark:bg-emerald-500 rounded-full mb-3"></div>
+              <div className="w-[60px] h-[3px] bg-emerald-600 dark:bg-emerald-500 rounded-full mb-2 md:mb-3"></div>
               
               {/* Subtitle */}
-              <p className="text-base text-text-muted dark:text-text-dark-muted">
+              <p className="text-sm md:text-base text-text-muted dark:text-text-dark-muted">
                 Handpicked favorites loved by our customers
               </p>
             </div>
@@ -231,15 +231,15 @@ const Home = () => {
           </motion.div>
           
           {/* Subtle Divider */}
-          <div className="h-px bg-gradient-to-r from-transparent via-sage/30 dark:via-sage/20 to-transparent mb-12"></div>
+          <div className="h-px bg-gradient-to-r from-transparent via-sage/30 dark:via-sage/20 to-transparent mb-8 md:mb-12"></div>
           
-          {/* Products Grid */}
+          {/* Products Grid - Mobile First: 2 cols, Tablet: 3 cols, Desktop: 4 cols */}
           <motion.div 
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6"
           >
             {trendingProducts.map((product, index) => (
               <ProductCard key={product.id} product={product} index={index} />
@@ -247,7 +247,7 @@ const Home = () => {
           </motion.div>
           
           {/* View All Button - Mobile */}
-          <div className="text-center mt-8 md:hidden">
+          <div className="text-center mt-6 md:mt-8 md:hidden">
             <Link 
               to="/shop" 
               className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-forest to-emerald text-white rounded-full font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300"
