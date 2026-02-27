@@ -15,6 +15,11 @@ const Shop = () => {
   const [searchQuery, setSearchQuery] = useState(searchParam || '')
   const [sortBy, setSortBy] = useState('popular')
   const [showMobileFilters, setShowMobileFilters] = useState(false)
+
+  // Update search query when URL param changes
+  useEffect(() => {
+    setSearchQuery(searchParam || '')
+  }, [searchParam])
   
   const categories = [...new Set(productsData.map(p => p.category))]
   const priceRange = {

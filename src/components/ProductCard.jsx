@@ -67,8 +67,8 @@ const ProductCard = ({ product, index = 0 }) => {
           
           {/* Discount Badge */}
           {product.discount > 0 && (
-            <div className="absolute top-3 left-3 px-3 py-1 bg-gold rounded-full shadow-soft">
-              <span className="text-xs font-bold text-white">
+            <div className="absolute top-3 left-3 px-3 py-1 bg-gold dark:bg-gold rounded-full shadow-soft">
+              <span className="text-xs font-bold text-white dark:text-gold-dark">
                 {product.discount}% OFF
               </span>
             </div>
@@ -77,11 +77,12 @@ const ProductCard = ({ product, index = 0 }) => {
           {/* Wishlist Heart Button */}
           <motion.button
             onClick={guardedToggleWishlist}
-            className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center shadow-soft-md transition-all duration-300 ${
+            className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center shadow-soft-md transition-all duration-300 backdrop-blur-sm ${
               isFavorited
                 ? 'bg-emerald hover:bg-emerald-dark'
-                : 'bg-white dark:bg-background-dark-card hover:bg-sage/10 dark:hover:bg-sage/5'
+                : 'bg-white/90 dark:bg-white/8 hover:bg-sage/10 dark:hover:bg-white/12'
             }`}
+            style={!isFavorited ? { backdropFilter: 'blur(6px)' } : {}}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             aria-label={isFavorited ? 'Remove from wishlist' : 'Add to wishlist'}

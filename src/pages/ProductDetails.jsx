@@ -51,8 +51,22 @@ const ProductDetails = () => {
   }
 
   // Handle images - support both single image and image array
-  const images = product?.images ?? (product?.image ? [product.image] : [])
-  const thumbnails = images.length > 1 ? images : []
+  // Generate multiple views from single image if needed
+  const generateImageVariants = (baseImage) => {
+    return [
+      { url: baseImage, transform: 'scale(1)', position: 'center' }, // Default view
+      { url: baseImage, transform: 'scale(1.3)', position: 'center' }, // Zoomed view
+      { url: baseImage, transform: 'scale(1.2)', position: 'top' }, // Top crop
+      { url: baseImage, transform: 'scale(1.2)', position: 'bottom' }, // Bottom crop
+    ];
+  };
+
+  const productImages = product?.images 
+    ? product.images.map(url => ({ url, transform: 'scale(1)', position: 'center' }))
+    : generateImageVariants(product?.image || '');
+
+  const images = productImages.map(img => img.url);
+  const imageStyles = productImages;
 
   const discountedPrice = product.price * (1 - (product.discount || 0) / 100)
   const isLowStock = product.stock < 20
@@ -145,16 +159,23 @@ const ProductDetails = () => {
                 whileHover={prefersReducedMotion ? {} : { scale: 1.02 }}
                 transition={{ duration: 0.3 }}
               >
-                <img
-                  src={images[selectedImage] || product.image}
-                  alt={product.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+                <div className="w-full h-full overflow-hidden">
+                  <img
+                    src={images[selectedImage]}
+                    alt={product.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    style={{
+                      transform: imageStyles[selectedImage]?.transform || 'scale(1)',
+                      objectPosition: imageStyles[selectedImage]?.position || 'center'
+                    }}
+                    loading="lazy"
+                  />
+                </div>
                 
                 {/* Discount Badge */}
                 {product.discount > 0 && (
-                  <div className="absolute top-6 left-6 px-4 py-2 bg-gold rounded-full shadow-soft-md">
-                    <span className="text-sm font-bold text-white">
+                  <div className="absolute top-6 left-6 px-4 py-2 bg-gold dark:bg-gold rounded-full shadow-soft-md">
+                    <span className="text-sm font-bold text-white dark:text-gold-dark">
                       {product.discount}% OFF
                     </span>
                   </div>
@@ -168,19 +189,52 @@ const ProductDetails = () => {
                     </span>
                   </div>
                 )}
+
+                {/* Navigation Arrows */}
+                {images.length > 1 && (
+                  <>
+                    <button
+                      onClick={() => setSelectedImage(prev => prev > 0 ? prev - 1 : images.length - 1)}
+                      className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 dark:bg-background-dark-card/90 backdrop-blur-sm flex items-center justify-center shadow-soft-md hover:bg-white dark:hover:bg-background-dark-card transition-all opacity-0 group-hover:opacity-100"
+                      aria-label="Previous image"
+                    >
+                      <svg className="w-5 h-5 text-forest dark:text-text-dark-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+                      </svg>
+                    </button>
+                    <button
+                      onClick={() => setSelectedImage(prev => prev < images.length - 1 ? prev + 1 : 0)}
+                      className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 dark:bg-background-dark-card/90 backdrop-blur-sm flex items-center justify-center shadow-soft-md hover:bg-white dark:hover:bg-background-dark-card transition-all opacity-0 group-hover:opacity-100"
+                      aria-label="Next image"
+                    >
+                      <svg className="w-5 h-5 text-forest dark:text-text-dark-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </button>
+                  </>
+                )}
+
+                {/* Image Counter */}
+                {images.length > 1 && (
+                  <div className="absolute bottom-4 right-4 px-3 py-1.5 bg-black/60 backdrop-blur-sm rounded-full">
+                    <span className="text-xs font-semibold text-white">
+                      {selectedImage + 1} / {images.length}
+                    </span>
+                  </div>
+                )}
               </motion.div>
             </div>
 
-            {/* Thumbnail Gallery */}
-            {thumbnails.length > 1 && (
-              <div className="grid grid-cols-4 gap-3">
-                {thumbnails.map((img, index) => (
+            {/* Thumbnail Gallery - Desktop: Vertical, Mobile: Horizontal */}
+            {images.length > 1 && (
+              <div className="hidden md:grid md:grid-cols-4 gap-3">
+                {images.map((img, index) => (
                   <motion.button
                     key={index}
                     onClick={() => setSelectedImage(index)}
                     className={`relative aspect-square rounded-2xl overflow-hidden border-2 transition-all duration-300 ${
                       selectedImage === index
-                        ? 'border-forest dark:border-emerald shadow-soft-md'
+                        ? 'border-forest dark:border-emerald shadow-soft-md ring-2 ring-forest/20 dark:ring-emerald/20'
                         : 'border-sage/20 dark:border-sage/10 hover:border-sage/40 dark:hover:border-sage/20'
                     }`}
                     whileHover={{ scale: 1.05 }}
@@ -188,9 +242,49 @@ const ProductDetails = () => {
                   >
                     <img
                       src={img}
-                      alt={`${product.title} ${index + 1}`}
+                      alt={`${product.title} view ${index + 1}`}
                       className="w-full h-full object-cover"
+                      style={{
+                        transform: imageStyles[index]?.transform || 'scale(1)',
+                        objectPosition: imageStyles[index]?.position || 'center'
+                      }}
+                      loading="lazy"
                     />
+                    {selectedImage === index && (
+                      <div className="absolute inset-0 bg-forest/10 dark:bg-emerald/10" />
+                    )}
+                  </motion.button>
+                ))}
+              </div>
+            )}
+
+            {/* Thumbnail Gallery - Mobile: Horizontal Scroll */}
+            {images.length > 1 && (
+              <div className="md:hidden flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+                {images.map((img, index) => (
+                  <motion.button
+                    key={index}
+                    onClick={() => setSelectedImage(index)}
+                    className={`relative flex-shrink-0 w-20 h-20 rounded-2xl overflow-hidden border-2 transition-all duration-300 ${
+                      selectedImage === index
+                        ? 'border-forest dark:border-emerald shadow-soft-md ring-2 ring-forest/20 dark:ring-emerald/20'
+                        : 'border-sage/20 dark:border-sage/10'
+                    }`}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <img
+                      src={img}
+                      alt={`${product.title} view ${index + 1}`}
+                      className="w-full h-full object-cover"
+                      style={{
+                        transform: imageStyles[index]?.transform || 'scale(1)',
+                        objectPosition: imageStyles[index]?.position || 'center'
+                      }}
+                      loading="lazy"
+                    />
+                    {selectedImage === index && (
+                      <div className="absolute inset-0 bg-forest/10 dark:bg-emerald/10" />
+                    )}
                   </motion.button>
                 ))}
               </div>

@@ -1,10 +1,12 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Heart, ShoppingCart, Search, ChevronDown, Sun, Moon, Leaf, LogOut, User as UserIcon } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useUser } from '../context/UserContext';
 import { useTheme } from '../context/ThemeContext';
+import { formatPrice } from '../utils/currency';
+import productsData from '../data/products.json';
 
 const Header = () => {
   const navigate = useNavigate();
@@ -16,10 +18,96 @@ const Header = () => {
   const [showCategories, setShowCategories] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [showSearchDropdown, setShowSearchDropdown] = useState(false);
+  const [searchResults, setSearchResults] = useState([]);
+  const [selectedIndex, setSelectedIndex] = useState(-1);
+  const searchRef = useRef(null);
+  const searchTimeoutRef = useRef(null);
 
   const { pathname } = location;
   const isLoginPage = pathname === '/login';
   const isRegisterPage = pathname === '/register';
+
+  // Search autocomplete logic
+  useEffect(() => {
+    if (searchTimeoutRef.current) {
+      clearTimeout(searchTimeoutRef.current);
+    }
+
+    if (searchQuery.trim().length > 0) {
+      searchTimeoutRef.current = setTimeout(() => {
+        const results = productsData
+          .filter(p =>
+            p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            p.category.toLowerCase().includes(searchQuery.toLowerCase())
+          )
+          .slice(0, 6);
+        setSearchResults(results);
+        setShowSearchDropdown(true);
+      }, 250);
+    } else {
+      setSearchResults([]);
+      setShowSearchDropdown(false);
+    }
+
+    return () => {
+      if (searchTimeoutRef.current) {
+        clearTimeout(searchTimeoutRef.current);
+      }
+    };
+  }, [searchQuery]);
+
+  // Close dropdown on click outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (searchRef.current && !searchRef.current.contains(event.target)) {
+        setShowSearchDropdown(false);
+        setSelectedIndex(-1);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  // Keyboard navigation
+  const handleKeyDown = (e) => {
+    if (!showSearchDropdown || searchResults.length === 0) return;
+
+    switch (e.key) {
+      case 'ArrowDown':
+        e.preventDefault();
+        setSelectedIndex(prev => 
+          prev < searchResults.length - 1 ? prev + 1 : prev
+        );
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        setSelectedIndex(prev => prev > 0 ? prev - 1 : -1);
+        break;
+      case 'Enter':
+        e.preventDefault();
+        if (selectedIndex >= 0 && selectedIndex < searchResults.length) {
+          handleSelectProduct(searchResults[selectedIndex]);
+        } else {
+          handleSearch(e);
+        }
+        break;
+      case 'Escape':
+        setShowSearchDropdown(false);
+        setSelectedIndex(-1);
+        break;
+      default:
+        break;
+    }
+  };
+
+  const handleSelectProduct = (product) => {
+    navigate(`/product/${product.id}`);
+    setSearchQuery('');
+    setShowSearchDropdown(false);
+    setSelectedIndex(-1);
+  };
 
   const handleLogout = () => {
     logout();
@@ -40,6 +128,8 @@ const Header = () => {
     e.preventDefault();
     if (searchQuery.trim()) {
       navigate(`/shop?search=${encodeURIComponent(searchQuery)}`);
+      setShowSearchDropdown(false);
+      setSelectedIndex(-1);
     }
   };
 
@@ -65,11 +155,12 @@ const Header = () => {
 
           {/* CENTER: Search */}
           <form onSubmit={handleSearch} className="flex-1 max-w-2xl">
-            <div className="relative group">
+            <div className="relative group" ref={searchRef}>
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={handleKeyDown}
                 placeholder="Search for plants, seeds, and natural products..."
                 className="input-field h-11"
               />
@@ -80,6 +171,63 @@ const Header = () => {
               >
                 <Search className="w-4 h-4 text-white" strokeWidth={2.5} />
               </button>
+
+              {/* Autocomplete Dropdown */}
+              {showSearchDropdown && (
+                <div className="absolute top-full left-0 right-0 mt-2 bg-background-card dark:bg-background-dark-card rounded-2xl shadow-dark-card border border-sage/20 dark:border-sage/10 overflow-hidden z-50 max-h-[400px] overflow-y-auto">
+                  {searchResults.length > 0 ? (
+                    <div className="py-2">
+                      {searchResults.map((product, index) => {
+                        const discountedPrice = product.price * (1 - product.discount / 100);
+                        return (
+                          <button
+                            key={product.id}
+                            onClick={() => handleSelectProduct(product)}
+                            className={`w-full flex items-center gap-3 px-4 py-3 hover:bg-sage/10 dark:hover:bg-sage/5 transition-colors text-left ${
+                              index === selectedIndex ? 'bg-sage/10 dark:bg-sage/5' : ''
+                            }`}
+                          >
+                            {/* Product Image */}
+                            <img
+                              src={product.image}
+                              alt={product.title}
+                              className="w-10 h-10 rounded-lg object-cover flex-shrink-0"
+                            />
+                            
+                            {/* Product Info */}
+                            <div className="flex-1 min-w-0">
+                              <p className="font-semibold text-sm text-forest dark:text-text-dark-primary truncate">
+                                {product.title}
+                              </p>
+                              <p className="text-xs text-text-muted dark:text-text-dark-muted">
+                                {product.category}
+                              </p>
+                            </div>
+                            
+                            {/* Price */}
+                            <div className="flex-shrink-0 text-right">
+                              <p className="font-bold text-sm text-emerald dark:text-emerald-light">
+                                {formatPrice(product.discount > 0 ? discountedPrice : product.price)}
+                              </p>
+                              {product.discount > 0 && (
+                                <p className="text-xs text-text-muted dark:text-text-dark-muted line-through">
+                                  {formatPrice(product.price)}
+                                </p>
+                              )}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="py-8 text-center">
+                      <p className="text-sm text-text-muted dark:text-text-dark-muted">
+                        No products found
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </form>
 

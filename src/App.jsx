@@ -4,6 +4,7 @@ import { WishlistProvider } from './context/WishlistContext'
 import { UserProvider } from './context/UserContext'
 import { ThemeProvider } from './context/ThemeContext'
 import Layout from './components/Layout'
+import ScrollToTop from './components/ScrollToTop'
 import Toast from './components/Toast'
 import Home from './pages/Home'
 import Shop from './pages/Shop'
@@ -27,8 +28,17 @@ function App() {
         <CartProvider>
           <WishlistProvider>
             <Router>
+              <ScrollToTop />
               <Toast />
-              <div className="min-h-screen bg-background dark:bg-background-dark text-text-primary dark:text-text-dark-primary transition-colors duration-300">
+              <div className="min-h-screen bg-background text-text-primary dark:text-text-dark-primary transition-colors duration-300" style={{ background: 'var(--app-background)' }}>
+                <style>{`
+                  :root {
+                    --app-background: #F6F7F4;
+                  }
+                  .dark {
+                    --app-background: linear-gradient(135deg, #0B1F18, #0F2E22);
+                  }
+                `}</style>
                 <Routes>
                   <Route element={<Layout />}>
                     <Route path="/" element={<Home />} />

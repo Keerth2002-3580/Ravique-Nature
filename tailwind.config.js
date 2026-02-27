@@ -15,7 +15,7 @@ export default {
         },
         emerald: {
           DEFAULT: '#1F7A5C',
-          light: '#2A9573',
+          light: '#24936F',
           dark: '#186B4F',
         },
         sage: {
@@ -24,21 +24,21 @@ export default {
           dark: '#8BB5A1',
         },
         gold: {
-          DEFAULT: '#C8A96A',
+          DEFAULT: '#C9A14A',
           light: '#D9BC85',
-          dark: '#B39555',
+          dark: '#0B1E2D',
         },
         background: {
           DEFAULT: '#F6F7F4',
           card: '#FFFFFF',
-          dark: '#071A14',
-          'dark-card': '#0C241C',
+          dark: '#0B1E2D',
+          'dark-card': '#132A3A',
         },
         text: {
           primary: '#0F172A',
           muted: '#667085',
-          'dark-primary': '#F6F7F4',
-          'dark-muted': '#A8CBB7',
+          'dark-primary': '#F4F7FA',
+          'dark-muted': '#9FB3C8',
         },
       },
       fontFamily: {
@@ -54,6 +54,7 @@ export default {
         'soft-md': '0 4px 16px rgba(11, 47, 36, 0.08)',
         'soft-lg': '0 8px 24px rgba(11, 47, 36, 0.1)',
         'soft-xl': '0 12px 32px rgba(11, 47, 36, 0.12)',
+        'dark-card': '0 8px 30px rgba(0, 0, 0, 0.4)',
       },
     },
   },

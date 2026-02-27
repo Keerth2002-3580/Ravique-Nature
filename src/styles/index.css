@@ -21,15 +21,18 @@
 @layer components {
   /* Premium Button Styles */
   .btn-primary {
-    @apply px-6 py-3 rounded-2xl font-semibold text-white bg-gradient-to-r from-forest to-emerald hover:from-forest-dark hover:to-emerald-dark shadow-soft-md hover:shadow-soft-lg transition-all duration-300 hover:scale-105;
+    @apply px-6 py-3 font-semibold text-white bg-gradient-to-r from-forest to-emerald hover:from-forest-dark hover:to-emerald-light shadow-soft-md hover:shadow-soft-lg transition-all duration-300 hover:scale-105;
+    border-radius: 16px;
   }
   
   .btn-secondary {
-    @apply px-6 py-3 rounded-2xl font-semibold text-forest dark:text-sage bg-sage/20 dark:bg-sage/10 hover:bg-sage/30 dark:hover:bg-sage/20 border border-sage/30 dark:border-sage/20 transition-all duration-300;
+    @apply px-6 py-3 font-semibold text-forest dark:text-sage bg-sage/20 dark:bg-sage/10 hover:bg-sage/30 dark:hover:bg-sage/20 border border-sage/30 dark:border-sage/20 transition-all duration-300;
+    border-radius: 16px;
   }
   
   .btn-outline {
-    @apply px-6 py-3 rounded-2xl font-semibold text-forest dark:text-text-dark-primary border-2 border-forest/20 dark:border-sage/30 hover:bg-forest/5 dark:hover:bg-sage/10 transition-all duration-300;
+    @apply px-6 py-3 font-semibold text-forest dark:text-text-dark-primary border-2 border-forest/20 dark:border-sage/30 hover:bg-forest/5 dark:hover:bg-sage/10 transition-all duration-300;
+    border-radius: 16px;
   }
   
   /* Card Styles */
@@ -174,6 +177,16 @@
 
 ::-webkit-scrollbar-thumb {
   @apply bg-sage/40 dark:bg-sage/20 rounded-full hover:bg-sage/60 dark:hover:bg-sage/30;
+}
+
+/* Hide scrollbar for mobile thumbnail gallery */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Skeleton Loading */

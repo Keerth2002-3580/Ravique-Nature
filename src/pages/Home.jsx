@@ -176,33 +176,88 @@ const Home = () => {
       </section>
 
       {/* Trending Products */}
-      <section className="px-4 py-12">
+      <section className="px-4 py-16 bg-gradient-to-b from-[#F4F7F4] to-white dark:from-background-dark dark:to-background-dark">
         <div className="max-w-[1920px] mx-auto">
-        <div className="flex justify-between items-center mb-8">
-          <motion.h2 
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="text-4xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent"
+          {/* Header */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6"
           >
-            🔥 Trending Products
-          </motion.h2>
-          <Link 
-            to="/shop" 
-            className="hidden md:block px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-green-500/30 transition-all duration-300"
+            <div>
+              {/* Heading with Leaf Icon */}
+              <div className="flex items-center gap-3 mb-3">
+                {/* Elegant Leaf SVG Icon */}
+                <svg 
+                  className="w-8 h-8 text-emerald-600 dark:text-emerald-500" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
+                  strokeWidth={1.5}
+                >
+                  <path 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round" 
+                    d="M12 3c7.2 0 9 1.8 9 9 0 7.2-4.03 9-9 9-1.5 0-3-.3-4.5-.9M12 3C4.8 3 3 4.8 3 12c0 2.4.6 4.2 1.5 5.4M12 3v9m0 0l-3-3m3 3l3-3" 
+                  />
+                </svg>
+                
+                <h2 className="text-4xl font-bold text-emerald-900 dark:text-text-dark-primary tracking-tight">
+                  Trending Products
+                </h2>
+              </div>
+              
+              {/* Accent Line */}
+              <div className="w-[60px] h-[3px] bg-emerald-600 dark:bg-emerald-500 rounded-full mb-3"></div>
+              
+              {/* Subtitle */}
+              <p className="text-base text-text-muted dark:text-text-dark-muted">
+                Handpicked favorites loved by our customers
+              </p>
+            </div>
+            
+            {/* View All Button */}
+            <Link 
+              to="/shop" 
+              className="hidden md:flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-forest to-emerald text-white rounded-full font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300"
+            >
+              <span>View All</span>
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </Link>
+          </motion.div>
+          
+          {/* Subtle Divider */}
+          <div className="h-px bg-gradient-to-r from-transparent via-sage/30 dark:via-sage/20 to-transparent mb-12"></div>
+          
+          {/* Products Grid */}
+          <motion.div 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"
           >
-            View All →
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-          {trendingProducts.map((product, index) => (
-            <ProductCard key={product.id} product={product} index={index} />
-          ))}
-        </div>
-        <div className="text-center mt-8 md:hidden">
-          <Link to="/shop" className="btn-primary">
-            View All Products
-          </Link>
-        </div>
+            {trendingProducts.map((product, index) => (
+              <ProductCard key={product.id} product={product} index={index} />
+            ))}
+          </motion.div>
+          
+          {/* View All Button - Mobile */}
+          <div className="text-center mt-8 md:hidden">
+            <Link 
+              to="/shop" 
+              className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-forest to-emerald text-white rounded-full font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300"
+            >
+              <span>View All Products</span>
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </Link>
+          </div>
         </div>
       </section>
 
