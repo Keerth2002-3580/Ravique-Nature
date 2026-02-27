@@ -9,14 +9,14 @@ export default {
     extend: {
       colors: {
         forest: {
-          DEFAULT: '#0B2F24',
+          DEFAULT: '#0F2F26',
           dark: '#0A261E',
-          light: '#0F3D2E',
+          light: '#1A3A32',
         },
         emerald: {
-          DEFAULT: '#1F7A5C',
-          light: '#24936F',
-          dark: '#186B4F',
+          DEFAULT: '#0A4F46',
+          light: '#0F6B5E',
+          dark: '#084039',
         },
         sage: {
           DEFAULT: '#A8CBB7',
@@ -26,16 +26,16 @@ export default {
         gold: {
           DEFAULT: '#C9A14A',
           light: '#D9BC85',
-          dark: '#0B1E2D',
+          dark: '#0F2F26',
         },
         background: {
-          DEFAULT: '#F6F7F4',
+          DEFAULT: '#F5F5F0',
           card: '#FFFFFF',
-          dark: '#0B1E2D',
-          'dark-card': '#132A3A',
+          dark: '#0F2F26',
+          'dark-card': '#1A3A32',
         },
         text: {
-          primary: '#0F172A',
+          primary: '#1A1A1A',
           muted: '#667085',
           'dark-primary': '#F4F7FA',
           'dark-muted': '#9FB3C8',

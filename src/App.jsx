@@ -33,10 +33,10 @@ function App() {
               <div className="min-h-screen bg-background text-text-primary dark:text-text-dark-primary transition-colors duration-300" style={{ background: 'var(--app-background)' }}>
                 <style>{`
                   :root {
-                    --app-background: #F6F7F4;
+                    --app-background: #F5F5F0;
                   }
                   .dark {
-                    --app-background: linear-gradient(135deg, #0B1F18, #0F2E22);
+                    --app-background: linear-gradient(135deg, #0F2F26, #1A3A32);
                   }
                 `}</style>
                 <Routes>
